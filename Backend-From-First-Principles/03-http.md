@@ -76,9 +76,16 @@ In the OSI model, backend engineers mostly live at **Layer 7, the application la
 | **HTTP/1.0** | A **new connection for every request** and response. Slow. |
 | **HTTP/1.1** | **Persistent connections**: many requests over one TCP connection. Chunked transfer encoding, better caching. Still the most used. |
 | **HTTP/2** | **Multiplexing** (many requests/responses in parallel on one connection), **binary framing** instead of text, **header compression (HPACK)**, **server push**. |
-| **HTTP/3** | Built on **QUIC**, which runs over **UDP**. Faster connection setup, lower latency, better packet-loss handling, multiplexing **without head-of-line blocking** (an issue in HTTP/2). |
+| **HTTP/3** | Built on **QUIC** protocol, which runs over **UDP**. Faster connection setup, lower latency, better packet-loss handling, multiplexing **without head-of-line blocking** (an issue in HTTP/2). |
+
+
+
 
 ---
+
+Lets look at Http Messages (Request and Response Message)
+
+<img width="640" height="575" alt="Screenshot 2026-12-30 at 5 48 24 PM" src="https://github.com/user-attachments/assets/96b48efe-a5b3-4c38-a969-71d3d61633f9" />
 
 ## Anatomy of HTTP messages
 
