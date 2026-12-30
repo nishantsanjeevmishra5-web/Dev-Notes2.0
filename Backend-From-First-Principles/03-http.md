@@ -150,7 +150,12 @@ Headers are present in Request as well as Response , combining from both and the
 
 
 
-| **Request headers** | Sent by the client to tell Info about the request or about the client | `User-Agent` what kind of client is that (browser/Postman/server/mobile app), `Authorization` these are credentials to identify the user(bearer token), `Accept` provide info on what kind of content we are expecting (client is expecting) (JSON, HTML...) |
+ **Request headers** Sent by the client to tell Info about the request or about the client
+ 
+|---|---|---| 
+| `User-Agent` | what kind of client is that (browser/Postman/server/mobile app)|
+|`Authorization` these are credentials to identify the user(bearer token),|
+|`Accept` provide info on what kind of content we are expecting (client is expecting) (JSON, HTML...)|
 
 
 <img width="356" height="316" alt="Screenshot 2026-12-30 at 5 57 39 PM" src="https://github.com/user-attachments/assets/070add74-0d68-4404-8bc0-ba92497fc231" />
