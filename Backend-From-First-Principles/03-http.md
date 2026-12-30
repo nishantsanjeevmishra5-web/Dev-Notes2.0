@@ -85,7 +85,11 @@ In the OSI model, backend engineers mostly live at **Layer 7, the application la
 
 Lets look at Http Messages (Request and Response Message)
 
-<img width="640" height="575" alt="Screenshot 2026-12-30 at 5 48 24 PM" src="https://github.com/user-attachments/assets/96b48efe-a5b3-4c38-a969-71d3d61633f9" />
+
+<img width="1294" height="570" alt="Screenshot 2026-12-30 at 5 50 46 PM" src="https://github.com/user-attachments/assets/86772bb2-1a89-4a82-a8cb-fc646982ae22" />
+
+
+
 
 ## Anatomy of HTTP messages
 
@@ -103,6 +107,15 @@ Content-Type: application/json
 { "name": "..." }                     ← request body
 ```
 
+
+/api/resource is resource URL , 
+rest are headers
+api.example.com is hostname (subdomain of example.com)
+
+blank line means no more headers 
+
+
+
 **Response** (server → client):
 
 ```http
@@ -112,22 +125,39 @@ Cache-Control: max-age=10
                                       ← blank line
 { "id": 1, ... }                      ← response body
 ```
-
+status text is a text that tells more about what status code is 
 ---
+
+
+
+
+
 
 ## Headers
 
 [8:45](https://www.youtube.com/watch?v=a3C1DMswClQ&t=525s)
-
+what are headers?
 Headers are **key-value pairs** carrying metadata about the request or response.
 
-**Why separate them from the body/URL?** The parcel analogy: the recipient's address is written **on the outside of the box**, so couriers can route it without opening it. Headers are the outside label. Anything that needs to read the message's metadata (proxies, caches, browsers) can do so without parsing the body.
+**Why create  a section just for metadata? Why separate them from the body/URL?** The parcel analogy: the recipient's address is written **on the outside of the box**, so couriers can route it without opening it. Headers are the outside label. Anything that needs to read the message's metadata (proxies, caches, browsers) can do so without parsing the body, they dont have to parse body to know metadata , if you are parsing the body to find metadata whats the use of metadata ?
 
+
+Headers are present in Request as well as Response , combining from both and then categorizing 
 ### Categories
 
 | Category | Purpose | Examples |
 |---|---|---|
-| **Request headers** | Info about the request/client | `User-Agent` (browser/Postman/app), `Authorization` (bearer token), `Accept` (JSON, HTML...) |
+
+
+
+| **Request headers** | Sent by the client to tell Info about the request or about the client | `User-Agent` what kind of client is that (browser/Postman/server/mobile app), `Authorization` these are credentials to identify the user(bearer token), `Accept` provide info on what kind of content we are expecting (client is expecting) (JSON, HTML...) |
+
+
+<img width="356" height="316" alt="Screenshot 2026-12-30 at 5 57 39 PM" src="https://github.com/user-attachments/assets/070add74-0d68-4404-8bc0-ba92497fc231" />
+
+
+
+
 | **General headers** | Apply to both request and response | `Date`, `Cache-Control` (`no-cache`, `max-age`), `Connection` (`keep-alive`/`close`) |
 | **Representation headers** | Describe the **body** | `Content-Type` (media type), `Content-Length` (bytes), `Content-Encoding` (gzip, deflate), `ETag` (unique id for caching) |
 | **Security headers** | Harden the browser's behaviour | see below |
